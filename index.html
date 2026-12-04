@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#04060c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Pull</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <script type="module" crossorigin src="/the-pull-play/assets/index-BRAjKlaY.js"></script>
+  <link rel="stylesheet" crossorigin href="/the-pull-play/assets/index-BmactQhV.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="boot" aria-hidden="true"><div class="bootring"></div></div>
+
+<header id="hud" hidden>
+  <div class="stat"><span id="hSet"></span><b id="hReef">0/6</b></div>
+  <div class="stat"><span data-ui="hud.score"></span><b id="hScore">0</b></div>
+  <div class="spacer"></div>
+  <div class="stat"><span data-ui="hud.lives"></span><b id="hLives" class="pips"></b></div>
+  <div class="stat best"><span data-ui="hud.best"></span><b id="hBest">0</b></div>
+</header>
+
+<button id="gear" class="iconbtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.2 4.6-.1-1.1 2-1.6-2-3.4-2.4.9a8 8 0 0 0-1.9-1.1L15.4 3h-4l-.4 2.8c-.7.3-1.3.6-1.9 1.1l-2.4-.9-2 3.4 2 1.6a8 8 0 0 0 0 2.2l-2 1.6 2 3.4 2.4-.9c.6.5 1.2.8 1.9 1.1l.4 2.8h4l.4-2.8c.7-.3 1.3-.6 1.9-1.1l2.4.9 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+<div id="topstack"><div id="targetBar" hidden><img id="tThumb" alt=""><div><span data-ui="hud.landOn"></span><b id="tName"></b></div></div>
+<div id="timer" hidden aria-hidden="true"><i id="timerFill"></i></div>
+<div id="flightHud" hidden>
+  <div class="fh"><span data-ui="flight.shield"></span><div class="bar" id="shieldBar"><i id="shieldFill"></i></div></div>
+  <div class="fh"><span data-ui="flight.blast"></span><div class="bar blast" id="blastBar"><i id="blastFill"></i></div></div>
+  <div id="combo" hidden></div>
+</div>
+<div id="cue" role="status" aria-live="polite"></div></div>
+<div id="sr" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+<div id="ring" hidden aria-hidden="true">
+  <svg viewBox="0 0 200 200">
+    <defs><filter id="rg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <circle class="r-halo" cx="100" cy="100" r="80"/>
+    <circle class="r-track" cx="100" cy="100" r="80"/>
+    <circle id="rBand" class="r-band" cx="100" cy="100" r="80" transform="rotate(-90 100 100)"/>
+    <circle id="rProg" class="r-prog" cx="100" cy="100" r="80" transform="rotate(-90 100 100)" filter="url(#rg)"/>
+    <g id="rOrbit" class="r-orbit"><path d="M100 4 A96 96 0 0 1 176 41"/><path d="M183 140 A96 96 0 0 1 128 192"/><path d="M30 165 A96 96 0 0 1 6 85"/></g>
+  </svg>
+  <div id="ringText"></div>
+  <div id="pips" class="mpips"><i></i><i></i><i></i></div>
+</div>
+
+<div id="hint" hidden role="note"><b id="hintMain"></b><span id="hintSub"></span></div>
+
+<section id="title" class="screen" hidden>
+  <div class="panel titlepanel">
+    <p class="eyebrow" id="tEyebrow"></p>
+    <p class="tag" id="tTag"></p>
+    <h1 id="tHead"></h1>
+    <p class="lede" id="tLede"></p>
+    <ol class="how" id="tSteps"></ol>
+    <p class="motto" id="tMotto"></p>
+    <div class="row">
+      <button class="cta" id="start" type="button"></button>
+      <button class="chip" id="charBtn" type="button"><img id="charImg" alt=""><span><b id="charName"></b><em data-ui="jumper.change"></em></span></button>
+    </div>
+    <p class="credit" id="tCredit"></p>
+  </div>
+</section>
+
+<section id="picker" class="screen" hidden>
+  <div class="panel">
+    <p class="eyebrow" data-ui="jumper.choose"></p>
+    <div class="pickgrid" id="pickgrid"></div>
+    <button class="ghost" id="pickBack" type="button" data-ui="jumper.back"></button>
+  </div>
+</section>
+
+<section id="landed" class="sheet" hidden>
+  <div class="panel">
+    <div class="placehead"><img id="landImg" alt=""><div><p class="eyebrow" id="landEyebrow"></p><h2 id="landName"></h2></div></div>
+    <p class="grip" id="landGrip" hidden></p>
+    <blockquote class="tidbit" id="tidbit" hidden></blockquote>
+    <p class="line" id="landLine"></p>
+    <div class="reefbar" id="reefbar" aria-hidden="true"></div>
+    <p class="eyebrow" id="nextLabel" data-ui="landed.where"></p>
+    <div class="choices" id="choices"></div>
+  </div>
+</section>
+
+<section id="clear" class="sheet" hidden>
+  <div class="panel">
+    <p class="eyebrow" data-ui="clear.eyebrow"></p>
+    <h2 id="clearName"></h2>
+    <p class="grip" id="clearGrip" hidden></p>
+    <p class="lede" id="clearLede"></p>
+    <ul class="recap" id="recap"></ul>
+    <ol class="sets" id="setsList"></ol>
+    <button class="cta" id="replay" type="button" data-ui="button.newRun"></button>
+    <button class="ghost" id="shareClear" type="button" data-ui="button.share"></button>
+    <textarea class="sharebox" id="shareClearText" readonly hidden aria-label="Challenge message to copy"></textarea>
+  </div>
+</section>
+
+<section id="over" class="sheet danger" hidden>
+  <div class="panel">
+    <p class="eyebrow" id="overEyebrow"></p>
+    <h2 id="overName"></h2>
+    <p class="lede" id="overLine"></p>
+    <p class="line" id="overReason"></p>
+    <div class="stats">
+      <div><span id="oSetLbl"></span><b id="oStreak">0/6</b></div>
+      <div><span data-ui="stats.score"></span><b id="oScore">0</b></div>
+      <div><span data-ui="stats.best"></span><b id="oBest">0</b></div>
+    </div>
+    <button class="cta" id="again" type="button"></button>
+    <button class="ghost" id="shareOver" type="button" hidden data-ui="button.share"></button>
+    <textarea class="sharebox" id="shareOverText" readonly hidden aria-label="Challenge message to copy"></textarea>
+    <p class="credit" id="oCredit"></p>
+  </div>
+</section>
+
+<section id="settings" class="screen" hidden>
+  <div class="panel settingspanel" role="dialog" aria-labelledby="setTitle">
+    <p class="eyebrow" id="setTitle" data-ui="settings.title"></p>
+    <label class="toggle"><span data-ui="settings.sound"></span><input type="checkbox" id="optSound"><i></i></label>
+    <label class="toggle"><span data-ui="settings.haptics"></span><input type="checkbox" id="optHaptics"><i></i></label>
+    <label class="toggle"><span data-ui="settings.motion"></span><input type="checkbox" id="optMotion"><i></i></label>
+    <div class="seg" role="radiogroup"><span data-ui="settings.quality"></span>
+      <div><button type="button" data-q="auto" data-ui="settings.qAuto"></button><button type="button" data-q="high" data-ui="settings.qHigh"></button><button type="button" data-q="low" data-ui="settings.qLow"></button></div>
+    </div>
+    <button class="cta" id="setDone" type="button" data-ui="settings.done"></button>
+  </div>
+</section>
+
+</body>
+</html>
