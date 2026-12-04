@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-  <script type="module" crossorigin src="/the-pull-play/assets/index-BRAjKlaY.js"></script>
-  <link rel="stylesheet" crossorigin href="/the-pull-play/assets/index-BmactQhV.css">
+  <script type="module" crossorigin src="/the-pull-play/assets/index-Dlp8ZZ5e.js"></script>
+  <link rel="stylesheet" crossorigin href="/the-pull-play/assets/index-9IpePWxz.css">
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -29,9 +29,11 @@
 <div id="timer" hidden aria-hidden="true"><i id="timerFill"></i></div>
 <div id="flightHud" hidden>
   <div class="fh"><span data-ui="flight.shield"></span><div class="bar" id="shieldBar"><i id="shieldFill"></i></div></div>
-  <div class="fh"><span data-ui="flight.blast"></span><div class="bar blast" id="blastBar"><i id="blastFill"></i></div></div>
+  <div class="fh"><span data-ui="flight.energy"></span><div class="bar energy" id="energyBar"><i id="energyFill"></i></div></div>
+  <div class="fh" id="collapseRow"><span data-ui="flight.collapse"></span><div class="gauge" id="collapseGauge"><i class="wall" id="collapseWall"></i><b id="collapseMark"></b></div></div>
   <div id="combo" hidden></div>
 </div>
+<div id="bossBar" hidden><div class="bn"><b id="bossName"></b><em id="bossPhase"></em></div><div class="bb"><i id="bossLag"></i><i id="bossFill"></i><s></s><s></s></div></div>
 <div id="cue" role="status" aria-live="polite"></div></div>
 <div id="sr" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
 
@@ -48,6 +50,19 @@
   <div id="pips" class="mpips"><i></i><i></i><i></i></div>
 </div>
 
+<div id="fx" aria-hidden="true"></div>
+<svg id="aim" hidden aria-hidden="true"><line id="aimLine" x1="0" y1="0" x2="0" y2="0"/></svg>
+<div id="reticle" hidden aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div id="warpTiming" hidden><p data-ui="warp.timingTitle"></p><div class="wt"><i class="band" id="wtBand"></i><i class="sweet" id="wtSweet"></i><b id="wtNeedle"></b></div><span data-ui="warp.timingHint"></span></div>
+<div id="warpOverlay" hidden><b id="warpTimer">0.0</b><span data-ui="warp.tapHint"></span></div>
+<div id="ctrl" hidden>
+  <div id="joy" class="stick"><div class="base"><i class="knob" id="joyKnob"></i></div><span class="lbl" data-ui="ctrl.steer"></span></div>
+  <div id="rpad">
+    <button id="hoverBtn" type="button" class="cbtn"><span data-ui="ctrl.hover"></span></button>
+    <button id="warpBtn" type="button" class="cbtn" disabled><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="trk" cx="32" cy="32" r="29"/><circle class="prog" id="warpRing" cx="32" cy="32" r="29" transform="rotate(-90 32 32)"/></svg><span data-ui="ctrl.warp"></span></button>
+    <div id="fire" class="stick fire"><div class="base"><i class="knob" id="fireKnob"><b id="ammoN">0</b><span id="fireLbl" data-ui="ctrl.fire"></span></i></div></div>
+  </div>
+</div>
 <div id="hint" hidden role="note"><b id="hintMain"></b><span id="hintSub"></span></div>
 
 <section id="title" class="screen" hidden>
